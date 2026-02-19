@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>All Quotes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f4f6fb; }
+
+    header {
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      color: #fff;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .quote-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>All Motivation Quotes</h1>
+  <a href="index.html" style="color:white;">⬅ Back</a>
+</header>
+
+<div class="container" id="quotesList"></div>
+
+<script>
+  const allQuotes = [
+  
+"खुद पर विश्वास रखो, सब कुछ संभव है।",
+    "हर दिन एक नया अवसर लेकर आता है।",
+    "मेहनत कभी धोखा नहीं देती।",
+    "सपने वही पूरे होते हैं जो जागकर देखे जाते हैं।"
+
+
+
+];
+
+  const list = document.getElementById("quotesList");
+
+  allQuotes.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "quote-card";
+    div.innerHTML = `"${q}" <br><small>Quote #${i + 1}</small>`;
+    list.appendChild(div);
+  });
+</script>
+
+</body>
+</html>

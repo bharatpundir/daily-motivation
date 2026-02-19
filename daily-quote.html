@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Motivation Quote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f4f6fb; color: #333; }
+
+    header {
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .quote-box {
+      max-width: 700px;
+      background: #fff;
+      margin: 60px auto;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .quote-box p {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .quote-box span {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Today's Motivation</h1>
+  <a href="index.html">⬅ Back to Home</a>
+</header>
+
+<div class="quote-box">
+  <p id="dailyQuote"></p>
+  <span id="dayCount"></span>
+</div>
+
+<footer>
+  © 2026 | 365 Days Motivation
+</footer>
+
+<script>
+  const quotes = [
+    "खुद पर विश्वास रखो, सब कुछ संभव है।",
+    "हर दिन एक नया अवसर लेकर आता है।",
+    "मेहनत कभी धोखा नहीं देती।",
+    "सपने वही पूरे होते हैं जो जागकर देखे जाते हैं।"
+  ];
+
+  const today = new Date();
+  const start = new Date(today.getFullYear(), 0, 1);
+  const dayNumber = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+  const index = dayNumber % quotes.length;
+
+  document.getElementById("dailyQuote").innerText = `"${quotes[index]}"`;
+  document.getElementById("dayCount").innerText = `Day ${dayNumber + 1} of 365`;
+</script>
+
+</body>
+</html>

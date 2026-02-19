@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Days Motivation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#333}
+
+/* ===== NAVBAR ===== */
+header{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  padding:15px 20px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{color:#fff;font-size:1.5rem;font-weight:600}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+nav a:hover{color:#ffd700}
+
+/* ===== HERO ===== */
+.hero{
+  padding:60px 20px;
+  text-align:center;
+}
+.hero h2{font-size:2rem;margin-bottom:15px}
+.hero p{max-width:600px;margin:auto;color:#555}
+
+/* ===== DAILY QUOTE ===== */
+.quote-box{
+  background:#fff;
+  max-width:700px;
+  margin:40px auto;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.quote-box p{font-size:1.4rem;margin-bottom:20px}
+.quote-box span{color:#888}
+
+/* ===== CATEGORY GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:40px;
+  max-width:1200px;
+  margin:auto;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  text-decoration:none;
+  color:#333;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#222;
+  color:#aaa;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">365 Days Motivation</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="all-quotes.html">All Quotes</a>
+       <a href="contact.html">contact</a>
+        <a href="daily-quote.html">daily-quote</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>हर दिन एक नया मोटिवेशन</h2>
+  <p>365 दिनों तक रोज़ पढ़िए प्रेरणादायक कोट्स और अपनी ज़िंदगी को पॉजिटिव दिशा दीजिए।</p>
+</section>
+
+<section class="quote-box">
+  <p id="quote">Loading...</p>
+  <span id="day"></span>
+</section>
+
+<section class="grid">
+  <a href="category.html?type=morning" class="card">
+    <h3>🌅 Morning Motivation</h3>
+    <p>दिन की शुरुआत पॉजिटिव सोच के साथ करें।</p>
+  </a>
+
+  <a href="category.html?type=success" class="card">
+    <h3>🔥 Success Quotes</h3>
+    <p>सफल लोगों के विचार जो आपको आगे बढ़ाएँ।</p>
+  </a>
+
+  <a href="category.html?type=hardwork" class="card">
+    <h3>💪 Hard Work</h3>
+    <p>मेहनत और लगन से जुड़े प्रेरणादायक शब्द।</p>
+  </a>
+
+  <a href="category.html?type=life" class="card">
+    <h3>🧠 Life Wisdom</h3>
+    <p>ज़िंदगी को बेहतर समझने वाले विचार।</p>
+  </a>
+</section>
+
+<footer>
+  © 2026 | 365 Days Motivation
+</footer>
+
+<script>
+const quotes=[
+"खुद पर विश्वास रखो, सब कुछ संभव है।",
+"हर दिन एक नया अवसर लेकर आता है।",
+"मेहनत कभी धोखा नहीं देती।",
+"सपने वही पूरे होते हैं जो जागकर देखे जाते हैं।",
+"हार मत मानो, शुरुआत हमेशा कठिन होती है।",
+"आज का संघर्ष कल की सफलता है।"
+];
+
+const today=new Date();
+const start=new Date(today.getFullYear(),0,1);
+const dayNumber=Math.floor((today-start)/(1000*60*60*24));
+const index=dayNumber%quotes.length;
+
+document.getElementById("quote").innerText='"'+quotes[index]+'"';
+document.getElementById("day").innerText="Day "+(index+1)+" of 365";
+</script>
+
+</body>
+</html>

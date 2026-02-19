@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivation Category</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#333}
+
+header{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  padding:20px;
+  text-align:center;
+  color:#fff;
+}
+header a{
+  color:#fff;
+  text-decoration:none;
+  display:inline-block;
+  margin-top:10px;
+}
+
+.container{
+  max-width:1000px;
+  margin:40px auto;
+  padding:20px;
+}
+
+h2{text-align:center;margin-bottom:30px}
+
+.quotes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.quote-card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+footer{
+  background:#222;
+  color:#aaa;
+  text-align:center;
+  padding:15px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="categoryTitle">Motivation</h1>
+  <a href="index.html">⬅ Back to Home</a>
+</header>
+
+<div class="container">
+  <h2>Inspirational Quotes</h2>
+  <div class="quotes-grid" id="quotesList"></div>
+</div>
+
+<footer>
+  © 2026 | 365 Days Motivation
+</footer>
+
+<script>
+const quotesData = {
+  morning: [
+    "हर सुबह एक नई शुरुआत है।",
+    "आज का दिन शानदार होगा।",
+    "सकारात्मक सोच के साथ दिन शुरू करें।",
+    "उठो, जागो और तब तक मत रुको।"
+  ],
+  success: [
+    "सफलता मेहनत से मिलती है।",
+    "हार से सीखो, जीत खुद मिलेगी।",
+    "अपने लक्ष्य पर फोकस रखो।",
+    "सपने बड़े देखो और उन्हें पूरा करो।"
+  ],
+  hardwork: [
+    "मेहनत ही असली ताकत है।",
+    "कड़ी मेहनत सफलता की चाबी है।",
+    "पसीना बहाओ, जीत पाओ।",
+    "लगातार प्रयास ही जीत दिलाता है।"
+  ],
+  life: [
+    "ज़िंदगी एक सफर है, मज़ा लो।",
+    "हर पल की कद्र करो।",
+    "गलतियाँ ही सबसे बड़ी सीख हैं।",
+    "खुश रहना भी एक कला है।"
+  ]
+};
+
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type");
+
+const container = document.getElementById("quotesList");
+const title = document.getElementById("categoryTitle");
+
+if (quotesData[type]) {
+  title.innerText = type.charAt(0).toUpperCase() + type.slice(1) + " Motivation";
+
+  quotesData[type].forEach((quote) => {
+    const div = document.createElement("div");
+    div.className = "quote-card";
+    div.innerText = '"' + quote + '"';
+    container.appendChild(div);
+  });
+} else {
+  container.innerHTML = "<p style='text-align:center;'>No quotes found.</p>";
+}
+</script>
+
+</body>
+</html>
